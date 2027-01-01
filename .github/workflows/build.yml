@@ -1,0 +1,22 @@
+name: Mod bauen
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.9.4
+      - run: unzip -o Lila_Armor_HUD_v1.1.zip -d mod
+      - run: gradle build
+        working-directory: mod
+      - run: unzip -l mod/build/libs/*.jar | grep LilaArmorHud.class
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lila-armor-hud
+          path: mod/build/libs/*.jar
